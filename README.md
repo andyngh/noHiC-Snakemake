@@ -87,8 +87,7 @@ git clone https://github.com/andyngh/noHiC-Snakemake.git
 ```bash
 # Change to the noHiC-Snakemake directory
 cd /path/to/noHiC-Snakemake
-# Activate the "snakemake" environment
-conda activate snakemake
+
 # Set up the conda environments
 chmod +x ./env_setup.sh
 ./env_setup.sh
