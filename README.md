@@ -30,7 +30,7 @@ independently:
 ## Contents
 
 - [Repository layout](#repository-layout)
-- [Requirements](#requirements)
+- [Installation](#installation)
 - [Tutorial](#tutorial)
 - [Outputs](#outputs)
 - [How the stages of noHiC are wired together](#how-the-stages-of-nohic-are-wired-together)
@@ -74,21 +74,15 @@ noHiC-Snakemake/
 `*.c.smk` files **must stay in `workflow/rules/`**, but the workflow itself can be
 started from any working directory.
 
-## Requirements
+## Installation
 
-Install Snakemake (>= 8.0.0), snakemake-executor-plugin-slurm, and conda-pack as follows:
-
-```bash
-conda create -n snakemake -c bioconda -c conda-forge snakemake snakemake-executor-plugin-slurm conda-pack
-```
-
-Clone this repository:
+**Step 1:** Clone this repository:
 
 ```bash
 git clone https://github.com/andyngh/noHiC-Snakemake.git
 ```
 
-Set up conda environments for noHiC:
+**Step 2:** Set up conda environments for noHiC:
 
 ```bash
 # Change to the noHiC-Snakemake directory
@@ -154,9 +148,8 @@ The pipeline can be executed as follows (**All required arguments have been fill
 >If you use ONT reads, you can check [this repo](https://github.com/Clipman-Lab/ONT_NCBI_contamination) for ONT adapter sequences.
 
 ```bash
-# Assuming that you have all inputs in the current working directory.
-# Both "snakemake" and "noHiC" conda environments that have been setup in the "Requirements" section can be used to run the pipeline.
-# Activate one of the environments using "conda activate" before running the following command:
+# Assuming that you have all inputs in the current working directory and
+# the noHiC conda environment is activated.
  
 snakemake --snakefile /path/to/noHiC-Snakemake/workflow/Snakefile \
          --config reads=CAMA-C-2-hifi_reads.ALL.trimmed.fastq.gz cov=69 prefix=CAMA-C-2 platform=hifi \
