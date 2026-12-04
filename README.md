@@ -76,6 +76,8 @@ started from any working directory.
 
 ## Installation
 
+Make sure that you have [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) installed in your system.
+
 **Step 1:** Clone this repository:
 
 ```bash
