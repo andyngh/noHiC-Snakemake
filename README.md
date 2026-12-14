@@ -11,8 +11,7 @@
 **noHiC** is a reference-guided contig scaffolding and evaluation workflow for error-corrected long-read
 data (PacBio or ONT). It builds a *synthetic reference genome* (synref) from a
 pangenome graph by sampling the haplotype that best matches the k-mer content of the
-sample's own reads, optionally polishes that reference with the same reads, and uses it to correct
-and scaffold the contigs.
+sample's own reads, and uses it to correct and scaffold the contigs.
 
 The workflow consists of five sub-workflows that can be switched on and off
 independently:
@@ -20,10 +19,9 @@ independently:
 | # | Stage       | Sub-workflow             | Computational tasks |
 |---|-------------|--------------------------|---------------------|
 | 1 | `refpick`   | `nohic-refpick.c.smk`    | Builds the best-fit reference for a target genome (synref) and optionally patches its gaps using sequence from a high-quality donor genome. |
-| 2 | `refpolish` | `nohic-refpolish.c.smk`  | Polishes the synref or a real reference genome with the sample's reads using HyPo or Racon. **This stage is disabled by default because it is computationally demanding and does not guarantee significant improvements to references**.|
-| 3 | `clean`     | `nohic-clean.c.smk`      | Screens the contig assembly for adapters, decontaminates it using Kraken2/TaxonKit, and optionally removes organellar contigs. |
-| 4 | `asm`       | `nohic-asm.c.smk`        | Corrects the contigs (CRAQ, Inspector, and RagTag correct), performs reference-guided scaffolding (RagTag scaffold), and closes gaps (TGS-GapCloser). |
-| 5 | `eval`      | `nohic-eval.slurm.c.smk` | Assesses the scaffolded assembly in terms of contiguity, gene-space completeness, and structural correctness (based on QV, AQIs, and a dot plot). |
+| 2 | `clean`     | `nohic-clean.c.smk`      | Screens the contig assembly for adapters, decontaminates it using Kraken2/TaxonKit, and optionally removes organellar contigs. |
+| 3 | `asm`       | `nohic-asm.c.smk`        | Corrects the contigs (CRAQ, Inspector, and RagTag correct), performs reference-guided scaffolding (RagTag scaffold), and closes gaps (TGS-GapCloser). |
+| 4 | `eval`      | `nohic-eval.slurm.c.smk` | Assesses the scaffolded assembly in terms of contiguity, gene-space completeness, and structural correctness (based on QV, AQIs, and a dot plot). |
 
 ---
 
@@ -208,9 +206,6 @@ files in each directory are listed below. See
 of each assembly stage.
 
 - `CAMA-C-2.refpick/CAMA-C-2.synref.fa` (the synref of CAMA-C-2)
-
-(**If you set run-refpolish=yes:** `<refpolish_outdir>/CAMA-C-2.hypo.fasta` - the polished synref)
-
 - `CAMA-C-2.clean/4_assembly_decontamination/CAMA-C-2.asm.bp.p_ctg.pure.fa` (the clean CAMA-C-2 contigs)
 - `CAMA-C-2.asm/5_Gap_closing/CAMA-C-2.craq.inspector.rt_corr.scf.tgs.fa` (the final assembly. It can be located in `CAMA-C-2.asm/4_Scaffolding/` if gap closing is turned off.)
 - `CAMA-C-2.eval/1_Contiguity_metrics/report.tsv` (QUAST contiguity metrics of the final assembly)
@@ -242,16 +237,15 @@ The master workflow (`workflow/Snakefile`) performs four tasks:
    stage as follows:
 
    ```
-   refpick ──(synref)──► refpolish ──(polished synref)──┬──────────────────────────┐
+   refpick ──(synref)──────────────────────────────────►┬──────────────────────────┐
                                                         │                          │
                                                         ▼                          ▼
    clean ──(decontaminated contigs)───────────────────► asm ──(final assembly)──► eval
    ```
 
-   - The `pl_ref` argument of `refpolish` takes the result of `refpick` (the patched or unpatched synref).
    - The `as_ctg` argument of `asm` takes the result of `clean` (i.e., the decontaminated contig assembly).
    - The `ev_asm` argument of `eval` takes the scaffolded assembly from `asm`.
-   - The `as_ref` and `ev_ref` arguments of `asm` and `eval`, respectively, take the synref from `refpolish`, or the result of `refpick` if `refpolish` is off.
+   - The `as_ref` and `ev_ref` arguments of `asm` and `eval`, respectively, take the synref from `refpick`.
 
    Chaining only happens from a stage that is **switched on** (set to `"yes"`). If you
    switch a stage off (set it to `"no"`), you must fill in its downstream input manually.
