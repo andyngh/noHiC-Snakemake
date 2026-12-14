@@ -22,17 +22,6 @@ generated synref using sequence from a donor genome:
 
 Logs: `KMC3.log`, `vg_haplotype.log`, `synref_extracting.log`, `synref_patching.log`.
 
-## `nohic-refpolish.c.smk` rules and outputs
-
-| Rule | Tool | Output |
-|---|---|---|
-| `read_to_synref_mapping` | minimap2 + `samtools sort` | Sorted BAM file with alignments between the reads of the target genome and a reference genome (either the synref or a real genome) (temporary) |
-| `bam_index` | `samtools index` | `.bam_index.done` |
-| `hypo_polish` *(`polish_tool: hypo`)* | HyPo | The reference genome polished with the target long reads using HyPo (`{prefix}.hypo.fasta`) **[main output]** |
-| `bam_to_sam` + `racon_polish` *(`polish_tool: racon`)* | `samtools view`, Racon | The reference genome polished with the target long reads using Racon (`{prefix}.racon.fasta`) **[main output]** |
-
-All rules log to a single file, `reference_polishing.log`.
-
 ## `nohic-clean.c.smk` rules and outputs
 
 **`1_adapter_check/`**
