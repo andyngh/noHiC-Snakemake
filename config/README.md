@@ -8,7 +8,7 @@ Follow these conventions when parsing the CI arguments:
 - **`[chained]` arguments** in an assembly stage are filled in automatically from the preceding stage or from the `[global]` section. Leave them as `""`. Only fill in one of these arguments if you want to use a different input file; your manually provided inputs always take precedence over the defaults.
 - **`[Required]` arguments** must be filled in manually.
 - We highly recommend **using absolute paths** when filling in your inputs.
-- You must **use distinct output directory names** for the five assembly stages of the workflow (`refpick`, `refpolish`, `clean`, `asm`, and `eval`).
+- You must **use distinct output directory names** for the four assembly stages of the workflow (`refpick`, `clean`, `asm`, and `eval`).
 
 ---
 
@@ -17,7 +17,6 @@ Follow these conventions when parsing the CI arguments:
 | Config keys | CI arguments | Main tasks |
 |---|---|---|
 | `refpick` | `run_refpick` | Build (and patch) the synref using the provided pangenome graph (default: yes). |
-| `refpolish` | `run_refpolish` | Polish the synref or a real reference genome (default: no). |
 | `clean` | `run_clean` | Decontaminate the target contig assembly (default: yes). |
 | `asm` | `run_asm` | Correct and scaffold the target contig assembly (default: yes). |
 | `eval` | `run_eval` | Check the quality of the final assembly (default: yes). |
@@ -54,23 +53,7 @@ A stage set to `"yes"` **must** have its own `[Required]` arguments filled in.
 | `donor_genome` | `pk_donor` | **Required when `pk_patch=yes`.** Path to a high-quality donor genome for synref patching (ideally a gapless genome). |
 | `patch_threads` | `pk_patch_t` | Number of threads for synref patching (default: 1). This argument is filled automatically via the `--cores` or `--local-cores` arguments of snakemake |
 
-## Section 4. `[refpolish]` - Polishing your reference genome
-
-| Config keys | CI arguments | Description |
-|---|---|---|
-| `synref` | `pl_ref` | *[chained]* Takes the synref from `nohic-refpick` by default. You can also fill in the path to your own reference genome. |
-| `mapping_preset` | `pl_preset` | minimap2 preset used to map the reads of your target genome to the reference. Values can be `map-pb`, `map-hifi`, `map-ont`, or `map-iclr` (default: map-hifi). |
-| `threads` | `pl_t` | Number of threads for `nohic-refpolish` (default: 1). This argument is filled automatically via the `--cores` or `--local-cores` arguments of snakemake |
-| `polish_tool` | `pl_tool` | The polishing tool to use. Fill in either `"hypo"` or `"racon"` (default: `"hypo"`). |
-| `coverage` | `pl_cov` | *[chained]* The estimated coverage of the reads on the reference genome. Used when `pl_tool=hypo`. By default, takes sequencing coverage from "global: cov". |
-| `genome_size` | `pl_gsize` | *[Required]* The estimated reference genome size (e.g., `"720m"`, `"1g"`). **Required when `pl_tool=hypo`**. |
-| `out_dir` | `pl_out` | Output directory of the `nohic-refpolish` stage (default: Refpolish.outdir). |
-| `prefix` | `pl_prefix` | *[chained]* Basename of the polished reference. Takes "global: prefix" by default. |
-
->[!NOTE]
->This stage is disabled by default because it is computationally demanding and does not guarantee significant improvements to references.
-
-## Section 5. `[clean]` - Decontaminating your target contig assembly
+## Section 4. `[clean]` - Decontaminating your target contig assembly
 
 | Config keys | CI arguments | Description |
 |---|---|---|
@@ -90,12 +73,12 @@ A stage set to `"yes"` **must** have its own `[Required]` arguments filled in.
 > The adapter check is a hard gate: if any adapter is found in your contigs, the workflow
 > stops and points you to `1_adapter_check/{sample}.adapter_positions.bed`.
 
-## Section 6. `[asm]` - Target contig correction, scaffolding, and gap closing
+## Section 5. `[asm]` - Target contig correction, scaffolding, and gap closing
 
 | Config keys | CI arguments | Description |
 |---|---|---|
 | `contigs` | `as_ctg` | *[chained]* Takes the decontaminated contigs from `nohic-clean` by default. |
-| `reference_genome` | `as_ref` | *[chained]* Takes the polished synref from `nohic-refpolish` (or the synref from `nohic-refpick` if `nohic-refpolish` is off) by default. You can also specify the path to a real reference genome here. |
+| `reference_genome` | `as_ref` | *[chained]* Takes the synref from `nohic-refpick` by default. You can also specify the path to a real reference genome here. |
 | `out_dir` | `as_out` | Output directory of the `nohic-asm` stage (default: Asm.outdir). |
 | `out_prefix` | `as_prefix` | *[chained]* Basename of the outputs. Takes "global: prefix" by default. |
 | `run_craq` | `as_craq` | Fill in `"yes"` to turn on CRAQ-based chimeric contig breaking or `"no"` to turn this step off (default: yes). |
@@ -125,12 +108,12 @@ See the detailed descriptions of the presets in our [preprint](https://doi.org/1
 > `RagTag correct` only accepts `hifi`, `ont`, `corrected_clr`, or `corrected_ont` as the
 > sequencing platform; raw `clr` is not supported by this step.
 
-## Section 7. `[eval]` - Final assembly QC
+## Section 6. `[eval]` - Final assembly QC
 
 | Config keys | CI arguments | Description |
 |---|---|---|
 | `assembly` | `ev_asm` | *[chained]* Takes the final assembly from `nohic-asm` by default. |
-| `reference_genome` | `ev_ref` | *[chained]* Takes the synref from `nohic-refpick` or `nohic-refpolish` by default. You can also fill in the path to a real reference genome to compare against. **Required when `ev_contig_tool=quast` or `ev-viz=yes`**. |
+| `reference_genome` | `ev_ref` | *[chained]* Takes the synref from `nohic-refpick` by default. You can also fill in the path to a real reference genome to compare against. **Required when `ev_contig_tool=quast` or `ev-viz=yes`**. |
 | `out_dir` | `ev_out` | Output directory of the `nohic-eval` stage (default: Eval.outdir). |
 | `contiguity_evaluation_tool` | `ev_contig_tool` | The tool used to calculate contiguity metrics. Fill in `"gfastats"`, `"quast"`, or `"no"` (to turn this step off). Use `"gfastats"` when you don't need the NGA50 and auNGA values. Default: quast. |
 | `contiguity_threads` | `ev_contig_t` | Number of threads for the contiguity metric calculations (default: 1). This argument is filled automatically via the `--cores` or `--local-cores` arguments of snakemake. |
