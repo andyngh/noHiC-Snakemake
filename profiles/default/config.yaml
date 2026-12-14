@@ -1,25 +1,22 @@
 # Default workflow profile for noHiC.
 #
 # Snakemake picks this file up automatically whenever the workflow is run without an
-# explicit --workflow-profile, so the settings here apply to every plain
+# explicit --workflow-profile. Thus, the settings here apply to every plain
 # `snakemake --cores N` call from the repository root.
 #
-# Keep only settings that are sensible in *any* environment here; anything
-# site-specific belongs in a profile of its own (see ../slurm/config.yaml).
-# Disable it entirely with `--workflow-profile none`.
+# Keep only settings that are sensible in *any* environment here. 
+# Anything site-specific belongs in a profile of its own (see ../slurm/config.yaml).
+# Disable it with `--workflow-profile none`.
 
-# Echo the command line of every job. The rules also write their commands to their log
-# files, but having them on screen makes a failing run much easier to follow.
+# Echo the command line of every job.
 printshellcmds: true
 
-# noHiC jobs are long (CRAQ, Inspector, TGS-GapCloser can run for hours). If a run is
-# interrupted, resume it instead of refusing to start.
+# If a run is interrupted, resume it.
 rerun-incomplete: true
 
 # Only re-run a step when its input is genuinely newer, not because a code or parameter
-# change was detected. Without this, editing a comment in a rule would invalidate days of
-# compute. Remove it if you want Snakemake's full provenance tracking.
+# change was detected. Remove it if you want Snakemake's full provenance tracking.
 rerun-triggers: mtime
 
-# Tolerate slow shared filesystems: outputs of a finished job may take a moment to appear.
+# Tolerate slow shared filesystems.
 latency-wait: 30
