@@ -402,7 +402,8 @@ PARAM_MAPPINGS = {
         "coverage": "sequencing_coverage"           
     },
     "clean": {
-        "nohic_env_path": "nohic_env_path"
+        "nohic_env_path": "nohic_env_path",
+        "sequencing_platform": "sequencing_platform"
     },
     "asm": {
         "nohic_env_path": "nohic_env_path",
@@ -537,7 +538,7 @@ REQUIRED = {
                   "patch_synref"],
     "refpolish": ["nohic_env_path", "reads", "synref", "mapping_preset", "threads",
                   "polish_tool", "out_dir", "prefix"],
-    "clean":     ["nohic_env_path", "contig_assembly", "out_dir", "adapters",
+    "clean":     ["nohic_env_path", "contig_assembly", "out_dir",
                   "adapter_detection_thread", "kraken2_db", "kraken2_thread",
                   "kraken2_memory_mapping", "taxonomic_group", "org_ctg_identification"],
     "asm":       ["nohic_env_path", "contigs", "reference_genome", "out_dir",

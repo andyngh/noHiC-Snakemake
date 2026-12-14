@@ -17,6 +17,14 @@ OUT_DIR = config["out_dir"]
 ENV_PATH = config["nohic_env_path"]
 shell.prefix(f"source {ENV_PATH}/bin/activate; ")
 # Adapter check
+# Version 1.1.2: Automatically choose defaults adapters
+PLATFORM = config["sequencing_platform"]
+if PLATFORM == "clr" or PLATFORM == "hifi" or PLATFORM == "corrected_clr":
+    config["adapters"] = os.path.join(workflow.basedir, "Resources", "PacBio_adapters.fa")
+elif PLATFORM == "ont" or PLATFORM == "corrected_ont":
+    config["adapters"] = os.path.join(workflow.basedir, "Resources", "ONT_adapters.fa")
+else:
+    raise WorkflowError(f"ERROR: Unknown sequencing platform '{PLATFORM}'! Please set 'sequencing_platform' in the config file to either 'clr', 'hifi', 'corrected_clr', 'ont' or 'corrected_ont'.")
 ADAPTERS = config["adapters"]
 ADAPTER_THREADS = int(config["adapter_detection_thread"])
 # Decontamination
