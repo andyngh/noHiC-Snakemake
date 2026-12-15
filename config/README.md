@@ -59,7 +59,7 @@ A stage set to `"yes"` **must** have its own `[Required]` arguments filled in.
 |---|---|---|
 | `contig_assembly` | `cl_ctg` | *[Required]* Path to the target contig assembly to clean. Its basename (i.e., without `.fa`/`.fasta`/`.fna`) becomes the sample name used in every output file of this stage. |
 | `out_dir` | `cl_out` | Output directory of the `nohic-clean` stage (default: Clean.outdir). |
-| `adapters` | `cl_adapters` | *[Required]* Path to a FASTA file containing the adapter sequences to screen for. |
+| `adapters` | `cl_adapters` | *[chained]* Path to a FASTA file containing the adapter sequences to screen for. noHiC will select default PacBio or ONT adapters based on your `sequencing_platform`. You can also provide your own FASTA file with adapters here. |
 | `adapter_detection_thread` | `cl_adapter_t` | Number of threads for the adapter detection step (default: 1). This argument is filled automatically via the `--cores` or `--local-cores` arguments of snakemake. |
 | `kraken2_db` | `cl_k2db` | *[Required]* Path to a downloaded Kraken2 database directory. **Fill in `/dev/shm` if `cl_k2_mmap=yes`**; in this case, the downloaded Kraken2 database files (`*.k2d`) must be in `/dev/shm`. |
 | `kraken2_thread` | `cl_k2_t` | Number of threads for Kraken2 (default: 1). This argument is filled automatically via the `--cores` or `--local-cores` arguments of snakemake. |
