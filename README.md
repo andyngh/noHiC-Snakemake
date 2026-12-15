@@ -6,6 +6,10 @@
 
 [![Snakemake](https://img.shields.io/badge/snakemake-≥8.0.0-brightgreen.svg)](https://snakemake.github.io)
 [![Tests](https://github.com/andyngh/noHiC-Snakemake/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/andyngh/noHiC-Snakemake/actions?query=branch%3Amain+workflow%3ATests)
+[![Release](https://img.shields.io/github/v/release/andyngh/noHiC-Snakemake?sort=semver)](https://github.com/andyngh/noHiC-Snakemake/releases)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.03.17.712436-b31b1b.svg)](https://doi.org/10.64898/2026.03.17.712436)
+[![noHiC env on Zenodo](https://img.shields.io/badge/conda%20env-Zenodo-1682D4?logo=zenodo&logoColor=white)](https://zenodo.org/records/25219989)
+[![Platform](https://img.shields.io/badge/platform-linux--64-lightgrey?logo=linux&logoColor=white)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **noHiC** is a reference-guided contig scaffolding and evaluation workflow for error-corrected long-read
