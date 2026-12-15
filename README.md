@@ -38,6 +38,8 @@ independently:
 - [How the stages of noHiC are wired together](#how-the-stages-of-nohic-are-wired-together)
 - [Troubleshooting](#troubleshooting)
 - [Authors](#authors)
+- [Contributing](#contributing)
+- [Supporting noHiC](#supporting-nohic)
 - [References](#references)
 - [License](#license)
 
@@ -282,7 +284,17 @@ The master workflow (`workflow/Snakefile`) performs four tasks:
 
 ## Authors
 
-- Andy Nguyen-Hoang
+- Andy Nguyen-Hoang, MSc., Department of Agrobioinformatics, Justus-Liebig University Giessen, Germany.
+
+## Contributing
+
+If you find a bug or have a new idea, please open an [issue](https://github.com/andyngh/noHiC-Snakemake/issues).
+For bugs, please include your noHiC version, the command you ran, and the `.log` of the failing rule.
+I'd also be happy to discuss new ideas and collaborations (anhn3108972@gmail.com) :smiley:! 
+
+## Supporting noHiC
+
+If noHiC helped your assembly, please :star: the repo and cite our preprint below.
 
 ## References
 
