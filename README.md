@@ -146,6 +146,9 @@ The pipeline can be executed as follows (**All required arguments have been fill
 >[!NOTE]
 >If you use ONT reads, you can check [this repo](https://github.com/Clipman-Lab/ONT_NCBI_contamination) for details about ONT adapter sequences used by noHiC.
 
+>[!NOTE]
+>If you want to use your own adapter sequences, you can specify the path for a FASTA file containing adapters using the `cl_adapters` command-line argument.
+
 ```bash
 # Assuming that you have all inputs in the current working directory and
 # the noHiC conda environment is activated.
