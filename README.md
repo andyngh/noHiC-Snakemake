@@ -13,7 +13,7 @@ data (PacBio or ONT). It builds a *synthetic reference genome* (synref) from a
 pangenome graph by sampling the haplotype that best matches the k-mer content of the
 sample's own reads, and uses it to correct and scaffold the contigs.
 
-The workflow consists of five sub-workflows that can be switched on and off
+The workflow consists of four sub-workflows that can be switched on and off
 independently:
 
 | # | Stage       | Sub-workflow             | Computational tasks |
