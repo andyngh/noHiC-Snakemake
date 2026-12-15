@@ -153,7 +153,7 @@ The pipeline can be executed as follows (**All required arguments have been fill
 snakemake --snakefile /path/to/noHiC-Snakemake/workflow/Snakefile \
          --config reads=CAMA-C-2-hifi_reads.ALL.trimmed.fastq.gz cov=69 prefix=CAMA-C-2 platform=hifi \
                   pk_gbz=arabidopsis_pgMC.full.gbz pk_hapl=arabidopsis_pgMC.full.hapl \
-                  cl_ctg=CAMA-C-2.asm.bp.p_ctg.fa cl_adapters=PacBio_adapters.fa \
+                  cl_ctg=CAMA-C-2.asm.bp.p_ctg.fa \
                   cl_k2db=/path/to/pluspfp16_k2_db cl_org=yes cl_org_ref=mt.cl.fasta \
                   ev_ref=GCA_946406975.1_CAMA-C-2.PacbioHiFiAssembly_genomic.ed.SELECTED.fa \
                   ev_lineage=brassicales \
@@ -187,7 +187,7 @@ cd /path/to/your/working/directory
 snakemake --snakefile /path/to/noHiC-Snakemake/workflow/Snakefile \
          --config reads=CAMA-C-2-hifi_reads.ALL.trimmed.fastq.gz cov=69 prefix=CAMA-C-2 platform=hifi \
                   pk_gbz=arabidopsis_pgMC.full.gbz pk_hapl=arabidopsis_pgMC.full.hapl \
-                  cl_ctg=CAMA-C-2.asm.bp.p_ctg.fa cl_adapters=PacBio_adapters.fa \
+                  cl_ctg=CAMA-C-2.asm.bp.p_ctg.fa \
                   cl_k2db=/path/to/pluspfp16_k2_db cl_org=yes cl_org_ref=mt.cl.fasta \
                   ev_ref=GCA_946406975.1_CAMA-C-2.PacbioHiFiAssembly_genomic.ed.SELECTED.fa \
                   ev_lineage=brassicales \
