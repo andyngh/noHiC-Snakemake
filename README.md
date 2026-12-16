@@ -313,6 +313,8 @@ If noHiC helped your assembly, please :star: the repo and cite our preprint belo
 
 Tool references are listed per sub-workflow in [the previous noHiC repo](https://github.com/andyngh/noHiC/blob/main/README.md#12-dependency-citations).
 
+noHiC was developed with assistance from [Claude](https://claude.ai) (Anthropic) :robot:.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
