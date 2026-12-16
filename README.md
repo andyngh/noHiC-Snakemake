@@ -53,23 +53,34 @@ noHiC-Snakemake/
 │   ├── nohic.yaml                     # Config file for the whole noHiC workflow
 │   └── README.md                      # Explanation of every configuration key
 ├── profiles/
-│   ├── default/config.yaml            
+│   ├── default/config.yaml            # Default profile, used automatically
 │   ├── slurm/config.yaml              # Cluster profile for the evaluation stage (nohic-eval)
 │   └── README.md
 ├── workflow/
-│  ├── Snakefile                      # The noHiC workflow to be run
-│  ├── rules/                         # Directory containing noHiC's sub-workflows
-│      ├── nohic-refpick.c.smk
-│      ├── nohic-refpolish.c.smk
-│      ├── nohic-clean.c.smk
-│      ├── nohic-asm.c.smk
-│      ├── nohic-eval.slurm.c.smk
-│      └── README.md                  # Explanation of each sub-workflow
-│   
+│   ├── Snakefile                      # The noHiC workflow to be run (master Snakefile)
+│   ├── rules/                         # Directory containing noHiC's sub-pipelines
+│   │   ├── nohic-refpick.c.smk
+│   │   ├── nohic-refpolish.c.smk      # This sub-pipeline is disable by default
+│   │   ├── nohic-clean.c.smk
+│   │   ├── nohic-asm.c.smk
+│   │   ├── nohic-eval.slurm.c.smk
+│   │   └── README.md                  # Explanation of each sub-workflow
+│   ├── Resources/                     # Default adapter sequences used by nohic-clean
+│   │   ├── PacBio_adapters.fa
+│   │   └── ONT_adapters.fa
+│   └── envs/                          # Pre-built environments (will be created by env_setup.sh)
+│       ├── noHiC/
+│       └── compleasm/
 ├── .test/                             # Smoke test (dry run) used by continuous integration
 ├── .github/workflows/                 # GitHub Actions workflows
+│   ├── main.yaml                      # Tests: dry run and config validation
+│   ├── conventional-prs.yaml          # Checks that PR titles follow Conventional Commits
+│   └── release-please.yaml            # Automated releases and changelog
 ├── logo/noHiC_logo1.png
-├── .snakemake-workflow-catalog.yml
+├── env_setup.sh                       # Downloads and unpacks the environments from Zenodo
+├── .snakemake-workflow-catalog.yml    # Settings for the Snakemake workflow catalog
+├── CITATION.cff                       # Citation metadata
+├── CONTRIBUTING.md                    # Guide for reporting bugs and contributing
 ├── LICENSE
 └── README.md
 ```
