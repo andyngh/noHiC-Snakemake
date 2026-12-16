@@ -92,6 +92,9 @@ A stage set to `"yes"` **must** have its own `[Required]` arguments filled in.
 | `run_gap_closing` | `as_gapclose` | Fill in `"yes"` to turn on TGS-GapCloser or `"no"` to turn this step off (default: yes). |
 | `gap_closing_threads` | `as_gapclose_t` | Number of threads for gap closing (default: 1). This argument is filled automatically via the `--cores` or `--local-cores` arguments of snakemake. |
 
+>[!NOTE]
+>The Inspector version included in the noHiC conda environment has been modified [according to this issue](https://github.com/Maggi-Chen/Inspector/issues/36#issuecomment-3167352225) to fix small-scale structural errors.
+
 ### `RagTag correct` presets
 
 See the detailed descriptions of the presets in our [preprint](https://doi.org/10.64898/2026.03.17.712436).
