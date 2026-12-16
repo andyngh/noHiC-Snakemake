@@ -60,7 +60,7 @@ noHiC-Snakemake/
 │   ├── Snakefile                      # The noHiC workflow to be run (master Snakefile)
 │   ├── rules/                         # Directory containing noHiC's sub-pipelines
 │   │   ├── nohic-refpick.c.smk
-│   │   ├── nohic-refpolish.c.smk      # This sub-pipeline is disable by default
+│   │   ├── nohic-refpolish.c.smk      # This sub-pipeline is disabled by default
 │   │   ├── nohic-clean.c.smk
 │   │   ├── nohic-asm.c.smk
 │   │   ├── nohic-eval.slurm.c.smk
