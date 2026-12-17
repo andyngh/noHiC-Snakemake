@@ -120,7 +120,7 @@ These are just the "/" characters in commands.
  
 - **`Param ... is a prefix of input or output file but hardcoded`** 
 
-noHiC needs a **shared filesystem** to be executed. For example, every job activates the environment at `nohic_env_path`. Thus, this path has to be visible on every machine that runs a job.
+noHiC is designed to be executed **locally** or on **shared-filesystem clusters**. Therefore, this warning can be ignored. For example, every job activates the environment at `nohic_env_path`. Thus, this path has to be visible on every machine that runs a job.
 
 - **`Specify a conda environment or container for each rule.`**
 
