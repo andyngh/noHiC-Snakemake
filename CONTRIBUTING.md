@@ -126,10 +126,6 @@ These are just the "/" characters in commands.
 
 All noHiC rules run inside the pre-built environments (noHiC and compleasm). Please don't add `conda:` or `container:` directives.
 
-- **`Mixed rules and functions in same snakefile.`**
-
-The master Snakefile contains the functions that read the command-line arguments, check the config, and chain the sub-pipeline. The sub-pipelines are imported as modules, which cannot access functions defined in the master Snakefile. This is the reason why each sub-pipeline's Snakefile (*.c.smk) has its own helper function (`opt()`).
-
 ## For Opening a Pull Request (PR)
 
 Please note that one fix or feature per PR is encouraged.
