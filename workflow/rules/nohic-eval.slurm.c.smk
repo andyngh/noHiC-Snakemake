@@ -2,11 +2,7 @@ from pathlib import Path
 
 configfile: "nohic-eval.slurm.yaml"
 
-def opt(key, default=None, cast=None):
-    value = config.get(key, None)
-    if value is None or (isinstance(value, str) and value.strip() == ""):
-        return default
-    return cast(value) if cast else value
+include: "common.smk"
 
 #--------------------------- PARAMS ----------------------------#
 ENV_PATH = config["nohic_env_path"]
@@ -28,7 +24,7 @@ LINEAGE = str(opt("lineage", "")).strip().lower()
 ODB = str(opt("odb", "")).strip().lower()
 
 # if BUSCO is used for gene space completeness evaluation
-BUSCO_DB = LINEAGE + "_" + ODB
+BUSCO_DB = f"{LINEAGE}_{ODB}"  # [LINT-FIX]
 BUSCO_OUT_PREFIX = opt("busco_out_prefix", "")
 BUSCO_LINEAGE_DIR = f"{GENE_OUT_DIR}/busco_downloads/lineages/{BUSCO_DB}"
 
@@ -57,64 +53,7 @@ _SLURM_DEFAULT = _SLURM_CFG.get("default") or {}
 _SLURM_RULES = _SLURM_CFG.get("rules") or {}
 
 
-def _memory_to_mb(memory):
-    """Convert a memory setting given in MB or GB into MB.
-
-    Accepted forms: 32000, "32000", "32000M", "32000MB", "32G", "32GB"
-    (case insensitive). A plain number is read as MB.
-    """
-    value = str(memory).strip().upper().replace(" ", "")
-    if value.endswith("B"):            # "32GB" -> "32G", "32000MB" -> "32000M"
-        value = value[:-1]
-    if value.endswith("G"):
-        return int(round(float(value[:-1]) * 1000))
-    if value.endswith("M"):
-        return int(round(float(value[:-1])))
-    return int(round(float(value)))
-
-
-def _walltime_to_minutes(wall_time):
-    """Convert a wall time setting into minutes.
-
-    Accepted forms: 120, "120", "120M" (minutes), "4H", "2D"
-    (case insensitive). A plain number is read as minutes.
-    """
-    value = str(wall_time).strip().upper().replace(" ", "")
-    if value.endswith("D"):
-        return int(round(float(value[:-1]) * 24 * 60))
-    if value.endswith("H"):
-        return int(round(float(value[:-1]) * 60))
-    if value.endswith("M"):
-        return int(round(float(value[:-1])))
-    return int(round(float(value)))
-
-
-def cluster_resources(rule_name):
-    """Memory, partition, account and wall time for a queued rule.
-
-    Returns an empty dict when "use_slurm" is not enabled, which leaves the
-    rules unconstrained for local execution.
-    """
-    if not USE_SLURM:
-        return {}
-
-    settings = dict(_SLURM_DEFAULT)
-    # An empty per-rule field falls back to the value given in "default".
-    for key, value in (_SLURM_RULES.get(rule_name) or {}).items():
-        if str(value).strip():
-            settings[key] = value
-
-    resources = {"mpi": ""}
-    if str(settings.get("memory", "")).strip():
-        resources["mem_mb"] = _memory_to_mb(settings["memory"])
-    if str(settings.get("partition", "")).strip():
-        resources["slurm_partition"] = str(settings["partition"]).strip()
-    if str(settings.get("account", "")).strip():
-        resources["slurm_account"] = str(settings["account"]).strip()
-    if str(settings.get("wall_time", "")).strip():
-        resources["runtime"] = _walltime_to_minutes(settings["wall_time"])
-
-    return resources
+# [COMMON-SMK] _memory_to_mb(), _walltime_to_minutes() and cluster_resources() moved to common.smk.
 
 
 #---------------------------- RULES ----------------------------#

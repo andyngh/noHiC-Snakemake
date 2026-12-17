@@ -1,10 +1,6 @@
 configfile: "nohic-asm.yaml"
 
-def opt(key, default=None, cast=None):
-    value = config.get(key, None)
-    if value is None or (isinstance(value, str) and value.strip() == ""):
-        return default
-    return cast(value) if cast else value
+include: "common.smk"
 
 #--------------------------- PARAMS ----------------------------#
 ENV_PATH = config["nohic_env_path"]
@@ -359,10 +355,13 @@ if RUN_GAP_CLOSE == "yes":
         threads: GAP_CLOSE_THREADS
         output:
             read_file_fasta=temp(f"{GAP_CLOSE_OUT_DIR}/reads.fa")
+        # [LINT-FIX] added log
+        log:
+            f"{GAP_CLOSE_OUT_DIR}/fastq_to_fasta.log"
         shell:
             r"""
             set -euo pipefail
-            seqkit fq2fa -j {threads} {input.read_file} -o {output.read_file_fasta}
+            seqkit fq2fa -j {threads} {input.read_file} -o {output.read_file_fasta} 2>> {log}
             """
     rule gap_closing:
         input:

@@ -3,11 +3,7 @@ import re
 
 configfile: "nohic-clean.cfg.yaml"
 
-def opt(key, default=None, cast=None):
-    value = config.get(key, None)
-    if value is None or (isinstance(value, str) and value.strip() == ""):
-        return default
-    return cast(value) if cast else value
+include: "common.smk"
 
 #--------------------------- PARAMS ----------------------------#
 
@@ -69,14 +65,17 @@ rule adapter_check:
         adapter_content=f"{OUT_DIR}/1_adapter_check/{SAMPLE}.adapter_match_number.txt",
         adapter_positions=f"{OUT_DIR}/1_adapter_check/{SAMPLE}.adapter_positions.bed"
     threads: ADAPTER_THREADS
+    # [LINT-FIX] added log
+    log:
+        f"{OUT_DIR}/1_adapter_check/adapter_search.log"
     shell:
         # use seqkit to remove sequence wrapping (one line for header and one line for sequences).
         # use "|| [ $? -eq 1 ]" to only allow error caused by zero match (other errors will break the workflow)
         r"""
         set -euo pipefail
-        seqkit seq -w0 {input.ctg} | \
-        grep -c -f {input.adapter_no_header} > {output.adapter_content} || [ $? -eq 1 ]
-        seqkit locate -f {input.adapter} -i -j {threads} --bed {input.ctg} > {output.adapter_positions}
+        seqkit seq -w0 {input.ctg} 2>> {log} | \
+        grep -c -f {input.adapter_no_header} > {output.adapter_content} 2>> {log} || [ $? -eq 1 ]
+        seqkit locate -f {input.adapter} -i -j {threads} --bed {input.ctg} > {output.adapter_positions} 2>> {log}
         """
 
 rule adapter_free:
@@ -247,10 +246,13 @@ if RUN_BLAST == "yes":
             blast_results=f"{OUT_DIR}/3_organellar_DNA_check/{SAMPLE}.blast.tsv"
         output:
             blast_results_filtered=f"{OUT_DIR}/3_organellar_DNA_check/{SAMPLE}.blast.filtered.tsv"
+        # [LINT-FIX] added log
+        log:
+            f"{OUT_DIR}/3_organellar_DNA_check/filter_blast.log"
         shell:
             r"""
             set -euo pipefail
-            filter_blast.py {input.blast_results} > {output.blast_results_filtered}
+            filter_blast.py {input.blast_results} > {output.blast_results_filtered} 2>> {log}
             """
 
     rule list_org_ctgs:

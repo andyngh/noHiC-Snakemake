@@ -1,10 +1,6 @@
 configfile: "nohic-refpick.yaml"
 
-def opt(key, default=None, cast=None):
-    value = config.get(key, None)
-    if value is None or (isinstance(value, str) and value.strip() == ""):
-        return default
-    return cast(value) if cast else value
+include: "common.smk"
 
 #--------------------------- PARAMS ----------------------------#
 
@@ -16,7 +12,7 @@ KMER_LEN = int(config["kmer_length"])
 MEMORY = int(config["memory"])
 KMC_MODE = str(config["kmc_mode"]).strip().lower()
 OUT_DIR = config["kmc_out_dir"]
-PREFIX = OUT_DIR + "/" + config["prefix"]
+PREFIX = f"{OUT_DIR}/{config['prefix']}"  # [LINT-FIX]
 KMC_THREADS = int(config["kmc_threads"])
 GBZ = config["gbz"]
 HAPL = config["hapl"]

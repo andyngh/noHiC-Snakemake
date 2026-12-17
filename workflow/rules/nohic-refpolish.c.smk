@@ -1,10 +1,6 @@
 configfile: "nohic-refpolish.yaml"
 
-def opt(key, default=None, cast=None):
-    value = config.get(key, None)
-    if value is None or (isinstance(value, str) and value.strip() == ""):
-        return default
-    return cast(value) if cast else value
+include: "common.smk"
 
 #--------------------------- PARAMS ----------------------------#
 ENV_PATH = config["nohic_env_path"]
@@ -15,7 +11,7 @@ MAP_PRESET = str(config["mapping_preset"]).strip().lower()
 THREADS = int(config["threads"])
 POLISH_TOOL = str(config["polish_tool"]).strip().lower()
 OUT_DIR = config["out_dir"]
-PREFIX = OUT_DIR + "/" + config["prefix"]
+PREFIX = f"{OUT_DIR}/{config['prefix']}"  # [LINT-FIX]
 # For hypo
 COV = opt("coverage", 1, int)
 GENOME_SIZE = opt("genome_size", "")
