@@ -91,7 +91,7 @@ started from any working directory.
 
 ## Installation
 
-Make sure that you have [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) installed in your system.
+Please note that noHiC is designed to be executed in a **shared filesystem**. Additionally, make sure that you have [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) installed.
 
 **Step 1:** Clone this repository:
 
