@@ -99,6 +99,37 @@ A new config key has to be added in the following places:
 If your change affects the outputs of a stage, please also update the output tables in
 [`workflow/rules/README.md`](workflow/rules/README.md).
 
+## Notes on Linting
+ 
+You can run Snakemake's linter on the smoke-test setup as follows:
+ 
+```bash
+cd .test
+bash setup.sh
+snakemake --snakefile ../workflow/Snakefile \
+          --configfile config/nohic.yaml \
+          --workflow-profile none \
+          --lint
+```
+
+noHiC, by design, will always gets the lint errors listed below (i.e., you can ignore all of them).
+  
+- **`Absolute path "/^>/d" in line …`** (also `"/^[[:space:]]*$/d"` and `"/^>/ s/#/_/g"`)
+
+These are just the "/" characters in commands. 
+ 
+- **`Param ... is a prefix of input or output file but hardcoded`** 
+
+ This kind of messages appears since noHiC needs a **shared filesystem** to be executed. Specifically, every job activates the environment at `nohic_env_path`. Thus, this path has to be visible on every machine that runs a job. Many tools in noHiC write a whole output directory. Their next rule then has to read that directory directly. For example, `inspector_correct` reads Inspector's results through `-i {params.inspector_out_dir}`. Without a shared filesystem, only declared outputs are passed between jobs.
+
+- **`Specify a conda environment or container for each rule.`**
+
+All noHiC rules run inside the pre-built environments (noHiC and compleasm). Please don't add `conda:` or `container:` directives.
+
+- **`Mixed rules and functions in same snakefile.`**
+
+The master Snakefile contains the functions that read the command-line arguments, check the config, and chain the sub-pipeline. The sub-pipelines are imported as modules, which cannot access functions defined in the master Snakefile. This is the reason why each sub-pipeline's Snakefile (*.c.smk) has its own helper function (`opt()`).
+
 ## For Opening a Pull Request (PR)
 
 Please note that one fix or feature per PR is encouraged.
