@@ -120,7 +120,7 @@ These are just the "/" characters in commands.
  
 - **`Param ... is a prefix of input or output file but hardcoded`** 
 
- This kind of messages appears since noHiC needs a **shared filesystem** to be executed. Specifically, every job activates the environment at `nohic_env_path`. Thus, this path has to be visible on every machine that runs a job. Many tools in noHiC write a whole output directory. Their next rule then has to read that directory directly. For example, `inspector_correct` reads Inspector's results through `-i {params.inspector_out_dir}`. Without a shared filesystem, only declared outputs are passed between jobs.
+noHiC needs a **shared filesystem** to be executed. For example, every job activates the environment at `nohic_env_path`. Thus, this path has to be visible on every machine that runs a job.
 
 - **`Specify a conda environment or container for each rule.`**
 
