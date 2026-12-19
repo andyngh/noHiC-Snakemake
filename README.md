@@ -219,6 +219,24 @@ snakemake --snakefile /path/to/noHiC-Snakemake/workflow/Snakefile \
           --rerun-incomplete --executor slurm --jobs 5 --local-cores ${SLURM_CPUS_PER_TASK}
 ```
 
+>[!NOTE]
+>If a pangenome graph is publicly available in GFA format, the following commands can be used to generate `.gbz` and `.hapl` files from the GFA file. Please note that these commands were only tested on GFA files produced by Minigraph-Cactus.
+
+```bash
+# Convert GFA pangenome graph to GBZ format.
+vg gbwt --num-threads thread_num --gbz-format -G graph.gfa -g graph.gbz
+# Set reference sample for the GBZ graph
+vg gbwt --num-threads thread_num -Z --set-reference reference_sample_name --gbz-format -g graph.ref.gbz graph.gbz
+# Build snarls file
+vg snarls -t thread_num graph.ref.gbz > graph.snarls
+# Build ri index
+vg gbwt  -p --num-threads thread_num -r graph.ri -Z graph.ref.gbz
+# Build dist index
+vg index -p -t thread_num -j graph.dist --no-nested-distance graph.ref.gbz
+# Build hapl index
+vg haplotypes -v 2 -t thread_num -d graph.dist -r graph.ri -H graph.hapl graph.ref.gbz
+```
+
 ## Outputs
 
 Each stage of noHiC writes into its own directory, with names given via the command-line arguments. The main output
