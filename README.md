@@ -61,7 +61,7 @@ noHiC-Snakemake/
 │   ├── rules/                         # Directory containing noHiC's sub-pipelines
 │   │   ├── common.smk                 # the snakefile containing all helper functions.
 │   │   ├── nohic-refpick.c.smk
-│   │   ├── nohic-refpolish.c.smk      # This sub-pipeline is disabled by default
+│   │   ├── nohic-refpolish.c.smk      # Disabled by default because it's computationally demanding, and doesn't guarantee better results.
 │   │   ├── nohic-clean.c.smk
 │   │   ├── nohic-asm.c.smk
 │   │   ├── nohic-eval.slurm.c.smk
